@@ -128,22 +128,29 @@ void lihatproduk() {
   }
 
   // Langkah 2: telusuri katalog dan siapkan nomor urut tampilan.
+  // Tampilkan judul daftar; \n memberi satu baris kosong sebelumnya.
   print('\n=== Daftar Produk ===');
+  // Nomor urut tampilan dimulai dari 1.
   int no = 1;
+  // Ambil dan proses setiap produk yang tersimpan di katalog.
   for (var element in katalog) {
-    // Langkah 3: periksa jenis objek agar atribut khususnya ikut ditampilkan.
+    // Periksa jenis produk agar atribut khususnya ikut ditampilkan.
     if (element is Produksususteril) {
+      // Tampilkan harga diskon jika tersedia; jika tidak, tampilkan keterangannya.
       var diskon = element.gethargadiskon > 0
           ? element.gethargadiskon
           : 'Tidak ada Diskon';
+      // Tampilkan data susu steril, termasuk kemasan dan diskon.
       print(
         '$no. id : ${element.getid} | ${element.getnama} | ${element.getharga} | ${element.getkemasan} | $diskon',
       );
     } else if (element is Produksusuuht) {
+      // Tampilkan data susu UHT, termasuk rasa.
       print(
         '$no. id : ${element.getid} | ${element.getnama} | ${element.getharga} | ${element.getrasa}',
       );
     }
+    // Naikkan nomor untuk produk berikutnya.
     no++;
   }
 }
