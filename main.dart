@@ -7,9 +7,17 @@ import 'produksusuuht.dart';
 List<Produk> katalog = [];
 // Nomor ID diberikan ke produk baru dan bertambah setelah produk berhasil dibuat.
 int nomor = 1;
+// Kasir yang sedang bertugas; diisi saat program dimulai atau saat ganti kasir.
+String kasirAktif = '';
 
 // Titik awal program: tampilkan menu berulang kali dan jalankan pilihan pengguna.
 void main() {
+  // Sebelum masuk menu, pengguna memilih kasir; pilihan 0 langsung keluar.
+  if (!pilihkasir()) {
+    print('Terima kasih, program selesai');
+    return;
+  }
+
   while (true) {
     // Langkah 1: tampilkan pilihan menu dan baca masukan pengguna.
     tampilmenu();
@@ -27,22 +35,57 @@ void main() {
       case '3':
         hapusproduk();
         break;
+      case '4':
+        // Ganti kasir; pilihan 0 di sini hanya membatalkan, bukan keluar program.
+        pilihkasir(awal: false);
+        break;
+      case '0':
+        // Keluar dari program dengan menghentikan fungsi main.
+        print('Terima kasih, program selesai');
+        return;
       default:
         print('Pilihan tidak valid');
     }
     // Setelah proses pilihan selesai, while kembali menampilkan menu.
-    // Perulangan belum memiliki menu keluar, sehingga program terus berjalan.
+    // Perulangan berhenti hanya saat pengguna memilih menu 0 (Keluar).
   }
 }
 
 // Menampilkan pilihan yang dapat dijalankan dari menu utama.
 void tampilmenu() {
   print('\n--Supermarket Apa Adanya--');
+  print('Kasir aktif: $kasirAktif');
   print('====================================');
   print('1. Tambah Produk');
   print('2. Lihat Produk');
   print('3. Hapus Produk');
+  print('4. Ganti Kasir');
+  print('0. Keluar');
   print('====================================');
+}
+
+// Memilih kasir yang bertugas. Mengembalikan true jika kasir dipilih,
+// false jika pengguna memilih 0 (keluar saat awal, batal saat ganti kasir).
+bool pilihkasir({bool awal = true}) {
+  while (true) {
+    print('\n--Pilih Kasir--');
+    print('1. Kasir 1');
+    print('2. Kasir 2');
+    print(awal ? '0. Keluar' : '0. Batal');
+    stdout.write('Pilih kasir: ');
+    String? pilihan = stdin.readLineSync();
+
+    if (pilihan == '1') {
+      kasirAktif = 'Kasir 1';
+      return true;
+    } else if (pilihan == '2') {
+      kasirAktif = 'Kasir 2';
+      return true;
+    } else if (pilihan == '0') {
+      return false;
+    }
+    print('Pilihan tidak valid');
+  }
 }
 
 // Alur tambah: pilih jenis, isi data, buat objek, lalu simpan ke katalog.
@@ -116,7 +159,7 @@ void tambahproduk() {
 
   // Langkah terakhir: siapkan ID berikutnya dan beri tahu bahwa proses berhasil.
   nomor++;
-  print('Produk berhasil ditambahkan');
+  print('Produk berhasil ditambahkan oleh $kasirAktif');
 }
 
 // Alur lihat: validasi katalog, lalu tampilkan data setiap produk.
